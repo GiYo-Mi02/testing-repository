@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flowchart - Nested Conditions</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 16px; }
+      h1 { font-size: 18px; margin: 0 0 12px; }
+      .mermaid { border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; }
+      .tip { color: #666; font-size: 12px; margin-top: 10px; }
+      @media (prefers-color-scheme: dark) {
+        .mermaid { border-color: #444; }
+        .tip { color: #aaa; }
+      }
+    </style>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+  </head>
+  <body>
+    <h1>Flowchart (rendered)</h1>
+    <div class="mermaid">
+flowchart TD
+  Start((Start)) --> W[StepW] --> Q[StepQ] --> A[StepA] --> LoopStart{{LoopStart: R?}}
+
+  %% LoopStart: False (left) exits loop; True (right) continues loop body
+  LoopStart -->|False| H[StepH]
+  H --> I[StepI] --> JCond{J?}
+  LoopStart -->|True|  BCond{B?}
+
+  %% B condition: False (left) → P; True (right) → StepF
+  BCond -->|False| PCond{P?}
+  BCond -->|True|  F[StepF]
+  F --> U[StepU] --> V[StepV] --> LoopStart
+
+  %% P condition: False (left) → T; True (right) → N condition
+  PCond -->|False| T1[StepT]
+  PCond -->|True|  NCond{N?}
+  T1 --> U --> V --> LoopStart
+
+  %% N condition: False (left) → M condition; True (right) → C then D
+  NCond -->|False| MCond{M?}
+  NCond -->|True|  C[StepC]
+  C --> D[StepD] --> U --> V --> LoopStart
+
+  %% M condition: False (left) → T; True (right) → E
+  MCond -->|False| T2[StepT]
+  MCond -->|True|  E[StepE]
+  T2 --> U --> V --> LoopStart
+  E  --> U --> V --> LoopStart
+
+  %% J condition: False (left) skips L; True (right) does L
+  JCond -->|False| KCond{K?}
+  JCond -->|True|  L[StepL]
+  L --> KCond
+
+  %% K condition: False (left) → Y; True (right) → X
+  KCond -->|False| Y[StepY]
+  KCond -->|True|  X[StepX]
+  Y --> YZ[StepZ]
+  X --> YZ
+
+  %% Final loop (LoopEnd): False (left) ends; True (right) repeats
+  YZ --> LoopEnd{{LoopEnd: S?}}
+  LoopEnd -->|False| End((End))
+  LoopEnd -->|True|  LoopEnd
+    </div>
+    <p class="tip">Open this file in your browser to view the diagram. You can edit the Mermaid chart directly in the HTML if needed.</p>
+  </body>
+</html>

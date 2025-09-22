@@ -1,0 +1,167 @@
+TEXT-BASED FLOWCHART (derived from the provided diagram)
+
+D?
+├─ Yes → Do Step M → END
+└─ No
+	 └─ E?
+			├─ Yes → Do Step N → Do Step R → END
+			└─ No
+				 └─ F?
+						├─ Yes → Do Step O → Do Step Q → Do Step R → END
+						└─ No
+							 └─ G?
+									├─ Yes → Do Step P → Do Step Q → Do Step R → END
+									└─ No  → Do Step Q → Do Step R → END
+
+Reference pseudocode (matches the flow above):
+IF D THEN
+	M
+ELSE 
+	IF E THEN
+		N
+	ELSE
+		IF F THEN
+			O
+		ELSE
+			IF G THEN
+				P
+			ENDIF
+		ENDIF
+		Q
+	ENDIF
+	R
+ENDIF
+END
+
+----------------------------------------
+
+HOW TO CONNECT EVERYTHING TO A SINGLE END
+
+Idea: Don’t wire each branch directly to END. First merge branches at a single point, then one arrow to END.
+
+Notation used below:
+- [merge] marks the rejoin point after a decision.
+- One final arrow from the last merge goes to END.
+
+1) Single-END version for the first diagram (D/E/F/G):
+
+D?
+├─ Yes → M ────────────────┐
+└─ No                      │
+	└─ E?                   │
+		├─ Yes → N ─────────┤
+		└─ No                │
+			└─ F?             │
+				├─ Yes → O ───┤
+				└─ No          │
+					└─ G?       │
+						├─ Yes → P ─┤
+						└─ No       │
+							[merge] → Q → R → END
+
+2) Single-END version for the second diagram (A/B, then C, then D/E/F/G):
+
+START → X
+A?
+├─ Yes → T ────────────────┐
+└─ No                       │
+	└─ B?                    │
+		├─ Yes → U ──────────┤
+		└─ No                 │
+			[merge] → V ───────┘
+
+→ W
+C?
+├─ Yes → K → L ────────────┐
+└─ No                       │
+	[merge] ─────────────────┘
+
+D?
+├─ Yes → M ────────────────┐
+└─ No                       │
+	└─ E?                    │
+		├─ Yes → N ──────────┤
+		└─ No                 │
+			└─ F?              │
+				├─ Yes → O ────┤
+				└─ No           │
+					└─ G?        │
+						├─ Yes → P ─┤
+						└─ No       │
+							[merge] → Q ───┘
+
+→ R → END
+
+Rule of thumb:
+- Every IF/ELSE rejoins at a [merge] (conceptually the “End If”).
+- After the outermost [merge], draw one line to END.
+
+----------------------------------------
+
+TEXT-BASED FLOWCHART (for the second diagram)
+
+START
+Do Step X
+A?
+├─ Yes → Do Step T
+└─ No
+	 ├─ B?
+	 │  ├─ Yes → Do Step U
+	 │  └─ No
+	 └─ Do Step V
+
+Do Step W
+C?
+├─ Yes → Do Step K → Do Step L
+└─ No
+
+D?
+├─ Yes → Do Step M
+└─ No
+	 ├─ E?
+	 │  ├─ Yes → Do Step N
+	 │  └─ No
+	 │     ├─ F?
+	 │     │  ├─ Yes → Do Step O
+	 │     │  └─ No
+	 │     │     └─ G?
+	 │     │        ├─ Yes → Do Step P
+	 │     │        └─ No
+	 │     └─ Do Step Q
+	 └─ Do Step R
+END
+
+Reference pseudocode (matches the flow above):
+START
+X
+IF A THEN
+	T
+ELSE
+	IF B THEN U ENDIF
+	V
+ENDIF
+
+W
+IF C THEN
+	K
+	L
+ENDIF
+
+IF D THEN
+	M
+ELSE
+	IF E THEN
+		N
+	ELSE
+		IF F THEN
+			O
+		ELSE
+			IF G THEN
+				P
+			ENDIF
+		ENDIF
+		Q
+	ENDIF
+	R
+ENDIF
+END
